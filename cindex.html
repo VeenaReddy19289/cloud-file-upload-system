@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CloudShare - File Upload</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+
+      min-height:100vh;
+
+      background:
+      linear-gradient(
+        135deg,
+        #c4b5fd,
+        #93c5fd,
+        #f9a8d4,
+        #bfdbfe
+      );
+
+      overflow:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+
+      width:100%;
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+
+      padding:22px 55px;
+
+      background:rgba(15,23,42,0.88);
+
+      backdrop-filter:blur(12px);
+    }
+
+    .logo{
+
+      display:flex;
+
+      align-items:center;
+
+      gap:12px;
+
+      color:white;
+
+      font-size:30px;
+
+      font-weight:700;
+    }
+
+    .logo-icon{
+
+      width:45px;
+
+      height:45px;
+
+      border-radius:14px;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      background:
+      linear-gradient(
+        135deg,
+        #60a5fa,
+        #a78bfa
+      );
+
+      font-size:22px;
+    }
+
+    .nav-links{
+
+      display:flex;
+
+      gap:40px;
+    }
+
+    .nav-links a{
+
+      color:Black;
+
+      text-decoration:none;
+
+      font-size:17px;
+
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+
+      color:Black;
+    }
+
+    /* MAIN */
+
+    .main{
+
+      min-height:85vh;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      padding:20px;
+    }
+
+    .upload-card{
+
+      width:480px;
+
+      padding:45px;
+
+      border-radius:30px;
+
+      background:rgba(255,255,255,0.18);
+
+      backdrop-filter:blur(18px);
+
+      border:1px solid rgba(255,255,255,0.35);
+
+      box-shadow:
+      0 10px 35px rgba(0,0,0,0.18);
+
+      text-align:center;
+    }
+
+    .upload-card h1{
+
+      color:Black;
+
+      font-size:42px;
+
+      margin-bottom:18px;
+
+      font-weight:700;
+    }
+
+    .upload-card p{
+
+      color:Black;
+
+      font-size:16px;
+
+      line-height:1.7;
+
+      margin-bottom:30px;
+    }
+
+    .upload-box{
+
+      padding:35px;
+
+      border:2px dashed rgba(255,255,255,0.4);
+
+      border-radius:22px;
+
+      background:rgba(255,255,255,0.12);
+
+      margin-bottom:28px;
+    }
+
+    input{
+
+      width:100%;
+
+      padding:14px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:white;
+
+      font-size:15px;
+
+      color:#334155;
+    }
+
+    .upload-btn{
+
+      width:100%;
+
+      padding:16px;
+
+      border:none;
+
+      border-radius:18px;
+
+      background:
+      linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6,
+        #ec4899
+      );
+
+      color:white;
+
+      font-size:17px;
+
+      font-weight:600;
+
+      cursor:pointer;
+
+      transition:0.35s;
+    }
+
+    .upload-btn:hover{
+
+      transform:
+      translateY(-3px)
+      scale(1.02);
+
+      box-shadow:
+      0 10px 25px rgba(139,92,246,0.35);
+    }
+
+    #output{
+
+      margin-top:30px;
+    }
+
+    .success{
+
+      color:#dcfce7;
+
+      font-weight:600;
+
+      font-size:18px;
+    }
+
+    .error{
+
+      color:#fee2e2;
+
+      font-weight:600;
+    }
+
+    .file-link{
+
+      display:inline-block;
+
+      margin-top:14px;
+
+      color:Black;
+
+      text-decoration:none;
+
+      font-weight:600;
+
+      background:rgba(255,255,255,0.15);
+
+      padding:2px 2px;
+
+      border-radius:12px;
+
+      transition:0.3s;
+    }
+
+    .file-link:hover{
+
+      background:rgba(255,255,255,0.28);
+    }
+
+    img{
+
+      width:100%;
+
+      margin-top:20px;
+
+      border-radius:18px;
+
+      box-shadow:
+      0 10px 25px rgba(0,0,0,0.22);
+    }
+
+    @media(max-width:600px){
+
+      nav{
+
+        padding:20px;
+      }
+
+      .nav-links{
+
+        display:none;
+      }
+
+      .upload-card{
+
+        width:100%;
+      }
+
+      .upload-card h1{
+
+        font-size:34px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+
+      <div class="logo-icon">
+        ☁️
+      </div>
+
+      CloudShare
+
+    </div>
+
+    <div class="nav-links">
+
+      <a href="#">About</a>
+
+      <a href="#">Features</a>
+
+      <a href="#">Storage</a>
+
+      <a href="#">Contact</a>
+
+    </div>
+
+  </nav>
+
+  <!-- MAIN SECTION -->
+
+  <div class="main">
+
+    <div class="upload-card">
+
+      <h1>Upload Files Easily</h1>
+
+      <p>
+        Securely upload, store and share your files anywhere using modern cloud technology.
+      </p>
+
+      <div class="upload-box">
+
+        <input type="file" id="file">
+
+      </div>
+
+      <button class="upload-btn" onclick="uploadFile()">
+
+        ☁ Upload File
+
+      </button>
+
+      <div id="output"></div>
+
+    </div>
+
+  </div>
+
+<script>
+
+async function uploadFile(){
+
+  const file =
+  document.getElementById("file").files[0];
+
+  const output =
+  document.getElementById("output");
+
+  if(!file){
+
+    output.innerHTML = `
+      <p class="error">
+        Please select a file first ❌
+      </p>
+    `;
+
+    return;
+  }
+
+  output.innerHTML = `
+    <p class="success">
+      Uploading file... ⏳
+    </p>
+  `;
+
+  const formData = new FormData();
+
+  formData.append("file", file);
+
+  formData.append(
+    "upload_preset",
+    "ftl4ciz9"
+  );
+
+  try{
+
+    const response = await fetch(
+
+      "https://api.cloudinary.com/v1_1/dhyqeips4/image/upload",
+
+      {
+        method:"POST",
+        body:formData
+      }
+
+    );
+
+    const data = await response.json();
+
+    output.innerHTML = `
+
+      <p class="success">
+        ✅ File Uploaded Successfully!
+      </p>
+
+      <a class="file-link"
+         href="${data.secure_url}"
+         target="_blank">
+
+         🔗 Open File
+
+      </a>
+
+      <img src="${data.secure_url}">
+
+    `;
+
+    alert("🎉 File uploaded successfully!");
+
+  }
+
+  catch(error){
+
+    output.innerHTML = `
+      <p class="error">
+        Upload Failed ❌
+      </p>
+    `;
+
+    console.log(error);
+
+  }
+
+}
+
+</script>
+
+</body>
+
+</html>
